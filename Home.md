@@ -56,3 +56,13 @@ Endpoint Details:
 Websockets are employed to enable real-time bidirectional communication between the clients and the server. Using the ws library, Websockets facilitate the transmission of game state data, player moves, and scores in real-time, ensuring a synchronous multiplayer gameplay experience.
 
 **Note** - The singleplayer mode currently does not interact with the backend or require authentication. This design decision simplifies the gameplay for users looking to enjoy the game casually without any setup.
+
+# Credits and References
+
+This application is my extention to **Thomas Weibenfalk's** [How to build Tetris in React](https://www.youtube.com/watch?v=ZGOaCxX8HIU) tutorial. Link to the [repo](https://github.com/weibenfalk/react-tetris-starter-files).
+
+- Game background (from Unsplash, Clemen Vrankar).
+- Fonts ([fontspace](https://www.fontspace.com/category/arcade)):
+  - press start 2p by codeman38
+  - emulogic by Freaky Fonts
+- Application icon from [svgrepo](https://www.svgrepo.com/svg/283953/tetris)
