@@ -31,11 +31,9 @@ A common component used in both Single and Multiplayer screens. It is divided in
 
 # Backend
 
-## Overview
-
 The backend of Tetris Multiplayer is built using Express and Node JS. Here’s an in-depth look at the backend functionalities:
 
-### HTTP Server with Express
+## HTTP Server with Express
 
 - **Functionality**: Express is utilized to set up the HTTP server and a WebSocket server to handle multiplayer communication requests from the two clients.
 
@@ -51,7 +49,7 @@ Endpoint Details:
     Method: GET
     Response: Returns a unique random code that is then used by players to join or create a multiplayer game room.
 
-### Websockets for Real-time Communication
+## Websockets for Real-time Communication
 
 Websockets are employed to enable real-time bidirectional communication between the clients and the server. Using the ws library, Websockets facilitate the transmission of game state data, player moves, and scores in real-time, ensuring a synchronous multiplayer gameplay experience.
 
@@ -59,7 +57,7 @@ Websockets are employed to enable real-time bidirectional communication between 
 
 # Credits and References
 
-This application is my extention to **Thomas Weibenfalk's** [How to build Tetris in React](https://www.youtube.com/watch?v=ZGOaCxX8HIU) tutorial. The *usePlayer* hook is renamed to *usePiece* in my application. Link to the [repo](https://github.com/weibenfalk/react-tetris-starter-files).
+This application is my extention to **Thomas Weibenfalk's** [How to build Tetris in React](https://www.youtube.com/watch?v=ZGOaCxX8HIU) tutorial. The _usePlayer_ hook is renamed to _usePiece_ in my application. Link to the [repo](https://github.com/weibenfalk/react-tetris-starter-files).
 
 - Game background (from Unsplash, Clemen Vrankar).
 - Fonts ([fontspace](https://www.fontspace.com/category/arcade)):
