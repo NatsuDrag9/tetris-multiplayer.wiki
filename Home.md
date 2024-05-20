@@ -8,7 +8,7 @@ This page serves as a comprehensive guide for understanding the structure and ga
 
 ## Overview
 
-The frontend of Tetris Multiplayer is based on 1980-90s game theme. Below, we detail the UI flow that guides the player from the home screen through the game settings to actual gameplay.
+The frontend of Tetris Multiplayer is based on 1980-90s design theme. Below, we detail the UI flow that guides the player from the home screen through the game settings to actual gameplay.
 
 ### Home Screen
 
