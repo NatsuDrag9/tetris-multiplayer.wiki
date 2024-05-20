@@ -46,9 +46,10 @@ The backend of Tetris Multiplayer is built using Express and Node JS. Here’s a
 **Generate Random Code**: A key feature of the multiplayer lobby is the ability to generate a random code that players use to connect to the same game room.
 
 Endpoint Details:
-Path: /src/routes/generate-code
-Method: GET
-Response: Returns a unique random code that is then used by players to join or create a multiplayer game room.
+
+    Path: /src/routes/generate-code
+    Method: GET
+    Response: Returns a unique random code that is then used by players to join or create a multiplayer game room.
 
 ### Websockets for Real-time Communication
 
