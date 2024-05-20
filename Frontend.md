@@ -85,6 +85,8 @@ The diagram for each player is shown below. <br >
 
 ## Turn State Machine
 
+The state machine is encapsulated inside a context - MultiplayerGameContext.
+
 1. **Select Tetromino (SELECT_TETROMINO)**: Players select which Tetromino to play with; triggers the game to enter the PLAY_TURN state.
 
 2. **Play Turn (PLAY_TURN)**: Active game state where players can move, rotate, and drop Tetrominoes.
@@ -96,6 +98,8 @@ The diagram for each player is shown below. <br >
 5. **End Turn (END_TURN)**: Concludes the player's turn. Resets any turn related state and waits for user's next move until the turn timer expires (30 sec).
 
 ## WebSocket Communication
+
+The websocket context encapsulates the logic to connect to the server in a context - WebSocketContext.
 
 **WebSocket Initialization** : Establishes a connection to the WebSocket server when a player enters the lobby. Handles messages received from the server by categorizing them into command messages, game messages, and error messages.
 
