@@ -28,3 +28,30 @@ A common component used in both Single and Multiplayer screens. It is divided in
 <br >
 
 <img src="./assets/Frontend_UI_Flow.jpg" alt="Frontend-ui-flow">
+
+# Backend
+
+## Overview
+
+The backend of Tetris Multiplayer is built using Express and Node JS. Here’s an in-depth look at the backend functionalities:
+
+### HTTP Server with Express
+
+- **Functionality**: Express is utilized to set up the HTTP server and a WebSocket server to handle multiplayer communication requests from the two clients.
+
+- **Design Choices**: Express was chosen for its minimalistic structure and robust features, including easy routing and middleware support, which are ideal for rapid development and handling web and API requests efficiently.
+
+## REST Endpoint for Multiplayer Lobby
+
+**Generate Random Code**: A key feature of the multiplayer lobby is the ability to generate a random code that players use to connect to the same game room.
+
+Endpoint Details:
+Path: /src/routes/generate-code
+Method: GET
+Response: Returns a unique random code that is then used by players to join or create a multiplayer game room.
+
+### Websockets for Real-time Communication
+
+Websockets are employed to enable real-time bidirectional communication between the clients and the server. Using the ws library, Websockets facilitate the transmission of game state data, player moves, and scores in real-time, ensuring a synchronous multiplayer gameplay experience.
+
+**Note** - The singleplayer mode currently does not interact with the backend or require authentication. This design decision simplifies the gameplay for users looking to enjoy the game casually without any setup.
