@@ -59,7 +59,7 @@ Websockets are employed to enable real-time bidirectional communication between 
 
 # Credits and References
 
-This application is my extention to **Thomas Weibenfalk's** [How to build Tetris in React](https://www.youtube.com/watch?v=ZGOaCxX8HIU) tutorial. Link to the [repo](https://github.com/weibenfalk/react-tetris-starter-files).
+This application is my extention to **Thomas Weibenfalk's** [How to build Tetris in React](https://www.youtube.com/watch?v=ZGOaCxX8HIU) tutorial. The *usePlayer* hook is renamed to *usePiece* in my application. Link to the [repo](https://github.com/weibenfalk/react-tetris-starter-files).
 
 - Game background (from Unsplash, Clemen Vrankar).
 - Fonts ([fontspace](https://www.fontspace.com/category/arcade)):
