@@ -94,3 +94,15 @@ The diagram for each player is shown below. <br >
 4. **Send Message (SEND_MESSAGE)**: Transmits messages concerning player status or game results to the server.
 
 5. **End Turn (END_TURN)**: Concludes the player's turn. Resets any turn related state and waits for user's next move until the turn timer expires (30 sec).
+
+## WebSocket Communication
+
+**WebSocket Initialization** : Establishes a connection to the WebSocket server when a player enters the lobby. Handles messages received from the server by categorizing them into command messages, game messages, and error messages.
+
+**Message Types and Handling:**
+
+- **Command Messages (COMM_MESSAGE)**: Used for general commands like joining game rooms, broadcasting codes, or setting up player statuses.
+
+- **Game Messages (GAME_MESSAGE)**: Related to the gameplay mechanics, such as sending game updates, player turns, or final scores.
+
+- **Error Messages (ERROR_MESSAGE)**: Communicate errors encountered during the session, such as disconnection issues or game errors.
