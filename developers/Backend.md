@@ -1,15 +1,12 @@
-# Backend Logic
+## Overview
 
-<!--
-## Middlewares
+The backend of Tetris Multiplayer is built using Express and Node JS. Express is utilized to set up the HTTP server and a WebSocket server to handle multiplayer communication requests from the two clients.
 
-Implements essential middleware for request parsing, logging, and route handling. -->
-
-### Routing
-
-**Home Route**: A simple route to confirm the backend's operation, responding with a greeting message.
+## REST Endpoint for Multiplayer Lobby
 
 **API Route**: Includes endpoints at /api which is used for functionalities such as generating a random game code for multiplayer sessions.
+
+**Generate Random Code**: A key feature of the multiplayer lobby is the ability to generate a random code that players use to connect to the same game room.
 
 Endpoint Details:
 
@@ -18,6 +15,17 @@ Endpoint Details:
     Response: Returns a unique random code that is then used by players to join or create a multiplayer game room.
 
 **Error Handling**: Captures and responds to 404 (Not Found) errors and other exceptions, ensuring no request is left unhandled.
+
+## Websockets for Real-time Communication
+
+Websockets are employed to enable real-time bidirectional communication between the clients and the server. Using the ws library, Websockets facilitate the transmission of game state data, player moves, and scores in real-time, ensuring a synchronous multiplayer gameplay experience.
+
+**Note** - The singleplayer mode currently does not interact with the backend or require authentication. This design decision simplifies the gameplay for users looking to enjoy the game casually without any setup.
+
+<!--
+## Middlewares
+
+Implements essential middleware for request parsing, logging, and route handling. -->
 
 ## Websocket Server
 
