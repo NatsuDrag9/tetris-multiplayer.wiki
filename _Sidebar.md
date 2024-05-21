@@ -1,9 +1,9 @@
-1. [Home](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Home.md)
-2. [Developers](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Developers.md)
+1. [Home](https://github.com/NatsuDrag9/tetris-multiplayer/wiki)
+2. [Developers](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Developers)
 
-   - [Frontend Logic](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/developers/Frontend_Logic.md)
-   - [Frontend UI](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/developers/Frontend_UI.md)
-   - [Backend](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/developers/Backend.md)
+   - [Frontend UI](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Frontend_UI)
+   - [Frontend Logic](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Frontend_Logic)
+   - [Backend](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Backend)
 
-3. [Players](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Players.md)
-4. [Recruiters](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Recruiters.md)
+3. [Players](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Players)
+4. [Recruiters](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Recruiters)
