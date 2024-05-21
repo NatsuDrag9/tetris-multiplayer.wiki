@@ -41,7 +41,7 @@ The [SinglePlayer page](https://github.com/NatsuDrag9/tetris-multiplayer/blob/ma
 
 The diagram is shown below. <br >
 
-<img id="single-player-game-logic" src="../assets//Single_Player_Game_Logic.jpg" alt="Single player game logic diagram">
+<img id="single-player-game-logic" src="../assets/Single_Player_Game_Logic.jpg" alt="Single player game logic diagram">
 
 ---
 
@@ -125,4 +125,4 @@ The [MultiplayerGameRoom](https://github.com/NatsuDrag9/tetris-multiplayer/blob/
 
 The diagram for each player is shown below. <br >
 
-<img id="multi-player-game-logic" src="../assets//Multi_Player_Game_Logic.jpg" alt="Multiplayer player game logic diagram">
+<img id="multi-player-game-logic" src="../assets/Multi_Player_Game_Logic.jpg" alt="Multiplayer player game logic diagram">
