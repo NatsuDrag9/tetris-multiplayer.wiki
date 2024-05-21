@@ -27,7 +27,7 @@ The **SinglePlayer** component manages the game logic for this mode. The stage w
 
 The diagram is shown below. <br >
 
-<img id="single-player-game-logic" src="./assets//Single_Player_Game_Logic.jpg" alt="Single player game logic diagram">
+<img id="single-player-game-logic" src="../assets//Single_Player_Game_Logic.jpg" alt="Single player game logic diagram">
 
 ---
 
@@ -59,7 +59,7 @@ The **MultiplayerGameRoom** component manages the game logic for this mode.
 
 The diagram for each player is shown below. <br >
 
-<img id="multi-player-game-logic" src="./assets//Multi_Player_Game_Logic.jpg" alt="Multiplayer player game logic diagram">
+<img id="multi-player-game-logic" src="../assets//Multi_Player_Game_Logic.jpg" alt="Multiplayer player game logic diagram">
 
 ## Turn State Machine
 
