@@ -19,7 +19,7 @@ By choosing these technologies, I aimed to build a maintainable, and scalable ap
 
 The frontend of Tetris Multiplayer is based on 1980-90s design theme. The UI flow mentioned below guides the player from the home screen through the game settings to actual gameplay.
 
-<img src="./assets/Frontend_UI_Flow.jpg" alt="Frontend-ui-flow">
+![Frontend-ui-flow](./assets/Frontend_UI_Flow.jpg)
 
 ### Home Screen
 
@@ -27,7 +27,7 @@ The frontend of Tetris Multiplayer is based on 1980-90s design theme. The UI flo
 
 **Multi Player**: This option is for those who want to engage in a game with friends or random opponents. Selecting this takes you to a lobby (an intermediate screen) displaying instructions for subsequent steps. In this mode, the player is allowed to select a tetromino for each turn.
 
-See the [home screen](#home) screenshot below.
+![home screen](./assets/Game_home_hdpi_mockup.png)
 
 ### Multiplayer Lobby
 
@@ -35,11 +35,11 @@ See the [home screen](#home) screenshot below.
 
 - **Enter Friend's Code**: **Player Two** uses this option to input the game code received from **Player One**. Once the code is entered, they are directed to the same game session to compete against each other.
 
-See the [multiplayer lobby](#multiplayer-lobby) screenshot below.
+![multiplayer lobby](./assets/Mulitiplayer_lobby_hdpi_mockup.png)
 
 ### Game Area
 
-A common component used in both Single and Multiplayer screens. It is divided into two parts - the central part of the Tetris gameplay screen where Tetrominoes fall and an adjacent panel displaying real-time information relevant to the current game, such as current score, level, and the rows cleared. See the [game area](#game-mdpi-mockup) screenshot below.
+A common component used in both Single and Multiplayer screens. It is divided into two parts - the central part of the Tetris gameplay screen where Tetrominoes fall and an adjacent panel displaying real-time information relevant to the current game, such as current score, level, and the rows cleared. ![game area](./assets/Game_single_player_mdpi_mockup.png)
 
 ---
 
@@ -192,20 +192,24 @@ Timeout mechanism inside useEffect in [MultiplayerLobby.tsx](https://github.com/
 
 ## Home
 
-<img id="home-screen" src="./assets/Game_home_hdpi_mockup.png" alt="single player pc mockup">
+![Single player home](./assets/Game_home_hdpi_mockup.png)
 
 ## MultiplayerLobby
 
-<img id="multiplayer-lobby" src="./assets/Mulitiplayer_lobby_hdpi_mockup.png" alt="multi player pc mockup">
+![Multiplayer lobby](./assets/Mulitiplayer_lobby_hdpi_mockup.png)
 
 ## GameArea
 
-<img id="game-mdpi-mockup" src="./assets/Game_single_player_mdpi_mockup.png" alt="single player pc mockup">
-<br >
+Single player:
 
-<img id="game-ipad-mockup" src="./assets/Game_single_player_ipad_mockup.png" alt="single player ipad mockup">
-<br >
+![Game area - single player](./assets/Game_single_player_mdpi_mockup.png)
 
-<img id="game-mobile-mockup" src="./assets/Game_single_player_mobile_mockup.png" alt="single player mobile mockup">
+iPad:
+
+![Game area - iPad](./assets/Game_single_player_ipad_mockup.png)
+
+Mobile:
+
+![Game area - mobile](./assets/Game_single_player_mobile_mockup.png)
 
 **Note** - Although I only showed the GameArea screens for all three devices here, all screens are responsive.
