@@ -41,4 +41,4 @@ The frontend of Tetris Multiplayer is based on 1980-90s design theme. The UI flo
 A common component used in both Single and Multiplayer screens. It is divided into two parts - the central part of the Tetris gameplay screen where Tetrominoes fall and an adjacent panel displaying real-time information relevant to the current game, such as current score, level, and the rows cleared.
 <br >
 
-<img id="frontend-ui-flow" src="../assets/Frontend_UI_Flow.jpg" alt="Frontend-ui-flow">
+<img id="frontend-ui-flow" src="./assets/Frontend_UI_Flow.jpg" alt="Frontend-ui-flow">
