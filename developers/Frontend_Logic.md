@@ -76,6 +76,8 @@ The state machine is encapsulated inside a context - MultiplayerGameContext.
 
 ## WebSocket Context
 
+<a name="websocket-context"></a>
+
 The [WebSocketProvider context](https://github.com/NatsuDrag9/tetris-multiplayer/blob/main/frontend/src/contexts/WebSocketContext.tsx) manages the WebSocket connection and message handling for communication with a WebSocket server. It includes state variables for tracking connection status, received messages (communication, game, and error messages), and game room details. This context also provides functions for sending messages, setting the current player, updating game room details, and determining the winner of the game.
 
 Key features of this context include:
@@ -99,13 +101,15 @@ Establishes a connection to the WebSocket server when a player enters the lobby.
 
 - **Error Messages (ERROR_MESSAGE)**: Communicate errors encountered during the session, such as disconnection issues or game errors.
 
+[WebSocket Communication](#websocket-communication) below explains the messages in detail.
+
 ## Lobby
 
 The [MultiplayerLobby](https://github.com/NatsuDrag9/tetris-multiplayer/blob/main/frontend/src/pages/MultiplayerLobby/MultiplayerLobby.tsx) component manages the game logic for this mode. The websocket is connection is established as soon as the player enters the lobby. **Player one** generates a game code and **Player Two** enters the code. On success, both players join the same game room allotted by the server.
 
 ## Game Logic
 
-The [MultiplayerGameRoom](https://github.com/NatsuDrag9/tetris-multiplayer/blob/main/frontend/src/pages/MultiPlayerGameRoom/MultiPlayerGameRoom.tsx) component manages the game logic for this mode.
+The [MultiplayerGameRoom](https://github.com/NatsuDrag9/tetris-multiplayer/blob/main/frontend/src/pages/MultiPlayerGameRoom/MultiPlayerGameRoom.tsx) page manages the game logic for this mode.
 
 2. **Initialize Game**: Initialize the game room by creating an initial game stage, setting up variables, and displaying the game area for both players. Ensure webSocket connection status is _IN_GAME_ROOM_ to sync game actions between players in real-time.
 
@@ -126,3 +130,59 @@ The [MultiplayerGameRoom](https://github.com/NatsuDrag9/tetris-multiplayer/blob/
 The diagram for each player is shown below. <br >
 
 <img id="multi-player-game-logic" src="./assets/Multi_Player_Game_Logic.jpg" alt="Multiplayer player game logic diagram">
+
+## WebSocket Communication
+
+<a name="websocket-communication"> </a>
+
+As mentioned earlier in [WebSocket Context](#websocket-context), messages are categorized into _Command Messages_, _Game Messages_, and _Error Messages_. Each message type serves a specific purpose and facilitates different aspects of the multiplayer gaming experience.
+
+### Command Messages (COMM_MESSAGE):
+
+- **WAITING_FOR_CODE**: Sent by PLAYER_TWO to indicate that they are waiting for a game code to join a game room.
+- **BROADCAST_CODE**: Sent by PLAYER_ONE to broadcast the game code to be used for joining the game room.
+- **READY_TO_JOIN_GAME_ROOM**: Sent by PLAYER_TWO to indicate readiness to join a game room.
+- **JOINED_GAME_ROOM**: Indicates successful joining of a game room.
+- **DISCONNECTED**: Indicates a disconnection event, which could occur due to various reasons.
+
+### Game Messages (GAME_MESSAGE):
+
+- **TURN_INFO**: Provides information about a player's turn, including the Tetromino selection and game-related updates.
+- **GAME_OVER**: Indicates that the game is over, either due to a player winning or the game reaching a certain condition.
+- **PLAY_GAME**: Instructs a player to start playing the game.
+- **WINNER**: Communicates the winner of the game.
+- **WAITING_PLAYER**: Indicates that the game is waiting for another player to join or perform an action.
+
+### Error Messages (ERROR_MESSAGE):
+
+- **CLIENT_TIMEOUT_ERROR**: Indicates a timeout error on the client side.
+- **COMMUNICATION_ERROR**: Communicates errors related to communication between client and server.
+
+### WebSocket Message Interface
+
+The custom type defined in [gameTypes](https://github.com/NatsuDrag9/tetris-multiplayer/blob/main/frontend/src/customTypes/gameTypes.ts) is shown below:
+
+      export interface WebSocketMessage {
+         messageType: string;
+         messageName: string;
+         isConnectedToServer: boolean;
+         messageBody: string;
+         player: string;
+         commStatus: string;
+      }
+
+The WebSocketMessage interface defines the structure of messages exchanged between the client and the server via WebSocket communication. Each WebSocket message conforms to this interface, ensuring consistency in the data format and content across the communication channel enabling effective communication and coordination between the client-side and server-side.
+
+Here's a brief description of each property in the WebSocketMessage interface:
+
+- **messageType**: Represents the type of the message, indicating whether it's a communication message, a game-related message, or an error message. It helps in categorizing and distinguishing the purpose of the message.
+
+- **messageName**: Provides a descriptive name or identifier for the message, specifying its particular purpose or content within the defined message type. For example, in a game-related message, this property might indicate the specific game event or update being conveyed.
+
+- **isConnectedToServer**: A boolean flag that indicates whether the client is currently connected to the server. This flag helps in handling connection status and detecting disconnection events.
+
+- **messageBody**: Contains the main content or payload of the message, typically in string format. The content of this property varies depending on the message type and purpose. It may include game data, error details, or communication instructions.
+
+- **player**: Specifies the player associated with the message or the player to whom the message pertains. This property helps in identifying the sender or recipient of the message within the multiplayer gaming context.
+
+- **commStatus**: Represents the communication status associated with the message, indicating the status of the communication process between the client and the server. It may include values such as "success," "failure," or specific status codes to provide additional context about the communication outcome.
