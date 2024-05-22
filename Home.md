@@ -2,7 +2,7 @@
 
 Welcome to the tetris-multiplayer wiki!
 
-This page serves as a comprehensive guide for understanding the structure and gameplay of Tetris Multiplayer, a dynamic take on the classic Tetris game designed for both single and multiplayer experiences. Built using React, TypeScript, Express and Websockets, this game not only allows you to challenge yourself but also to compete against friends in real-time. Here, you'll find detailed documentation on the game's architecture, user interface, and more, helping [players](./Players.md), [developers](./Developers.md) and [recruiters / potential employers](./Recruiters.md) navigate and enjoy the game to its fullest.
+This page serves as a comprehensive guide for understanding the structure and gameplay of Tetris Multiplayer, a dynamic take on the classic Tetris game designed for both single and multiplayer experiences. Built using React, TypeScript, Express and Websockets, this game not only allows you to challenge yourself but also to compete against friends in real-time. Here, you'll find detailed documentation on the game's architecture, user interface, and more, helping [players](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Players), [developers](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Developers) and [recruiters / potential employers](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Recruiters) navigate and enjoy the game to its fullest.
 
 **Note** - The singleplayer mode currently does not interact with the backend or require authentication. This design decision simplifies the gameplay for users looking to enjoy the game casually without any setup.
 
