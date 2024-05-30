@@ -12,8 +12,6 @@ Initially, I was using arrays to store players and game rooms. The idea to use t
 
 ### Database Schemas in the Database Server
 
-<a name="database-architecture"></a>
-
 **PlayerSchema**
 
 - **playerName**: {`String`, `Required`} - The name of the player (either PlAYER_ONE or PLAYER_TWO).
