@@ -6,6 +6,8 @@ The backend of Tetris Multiplayer is built using Express and Node JS. Express is
 
 The backend consists of two servers - one for the application and, the other for database. The application server (in [app.ts](https://github.com/NatsuDrag9/tetris-multiplayer/blob/main/backend/src/app.ts)) runs the websocket server and serves two end-points. The database server (in [dbApp.ts](https://github.com/NatsuDrag9/tetris-multiplayer/blob/main/backend/src/dbApp.ts)) connects to MongoDB Atlast using mongoose and contains models for clientID and GameRoom.
 
+<img src="/assets/Backend_Architecture.jpg" alt="backend-architecture">
+
 ### Database Schemas in the Database Server
 
 **PlayerSchema**
