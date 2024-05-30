@@ -101,7 +101,7 @@ Endpoint Details:
 
 ## Websockets for Real-time Communication
 
-Websockets are employed to enable real-time bidirectional communication between the clients and the server. Using the ws library, Websockets facilitate the transmission of game state data, player moves, and scores in real-time, ensuring a synchronous multiplayer gameplay experience.
+Websockets are employed to enable real-time bidirectional communication between the clients and the server. Using the ws library, Websockets facilitate the transmission of game state data, player moves, and scores in real-time, ensuring a synchronous multiplayer gameplay experience. Read more about the websocket server-side logic [here](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Backend_Logic) and client-side logic [here](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Frontend_Logic).
 
 **Note** - The singleplayer mode currently does not interact with the backend or require authentication. This design decision simplifies the gameplay for users looking to enjoy the game casually without any setup.
 
