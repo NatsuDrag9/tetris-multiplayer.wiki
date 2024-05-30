@@ -1,6 +1,6 @@
 ## Overview
 
-The backend of Tetris Multiplayer is built using Express and Node JS. Express is utilized to set up the HTTP server and a WebSocket server to handle multiplayer communication requests from the two clients.
+The backend of Tetris Multiplayer is built using Express and Node JS. Express is utilized to set up a HTTP server which is connected to the WebSocket server - handles multiplayer communication requests and, a database server.
 
 ## Architecture
 
@@ -11,6 +11,8 @@ Initially, I was using arrays to store players and game rooms. The idea to use t
 <img src="./assets/Backend_Architecture.jpg" alt="backend-architecture">
 
 ### Database Schemas in the Database Server
+
+<a name="database-architecture"></a>
 
 **PlayerSchema**
 

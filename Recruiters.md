@@ -62,17 +62,42 @@ A common component used in both Single and Multiplayer screens. It is divided in
 
 ## Backend
 
-As mentioned above, the backend is built using Express and Node JS.
+As mentioned above, the backend is built using Express and Node JS. Express is utilized to set up a HTTP server which is connected to the WebSocket server - handles multiplayer communication requests and, a database server
 
-### REST Endpoint for Multiplayer Lobby
+### Architecture
 
-**Generate Random Code**: A key feature of the multiplayer lobby is the ability to generate a random code that players use to connect to the same game room.
+The backend consists of two servers - one for the application and, the other for database. The application server (in [app.ts](https://github.com/NatsuDrag9/tetris-multiplayer/blob/main/backend/src/app.ts)) runs the websocket server and serves two end-points. The database server (in [dbApp.ts](https://github.com/NatsuDrag9/tetris-multiplayer/blob/main/backend/src/dbApp.ts)) connects to MongoDB Atlast using mongoose and contains models for clientID and GameRoom. For more details, read the [database schema](#database-architecture) section in [Backend](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Backend).
+
+<img src="./assets/Backend_Architecture.jpg" alt="backend-architecture">
+
+## REST Endpoint server by the Application Server
+
+**API Route**: Includes endpoints at /api which is used for functionalities such as generating a random game code for multiplayer sessions.
+
+**Generate Client ID** - Generates a new clientID in MultiplayerClientId page that is used to identify the player joining a game room.
 
 Endpoint Details:
 
-    Path: /src/routes/generate-code
+    PATH: /api/generate-client-id
     Method: GET
-    Response: Returns a unique random code that is then used by players to join or create a multiplayer game room.
+    Response:
+        Status Code: 200 OK
+        Content Type: application/json
+        Body:{"clientId": "ABCD123uasdn"}
+    Error Response:
+      Status Code: 500 Internal Server Error
+      Content: Error message indicating failure to generate client ID.
+
+**Generate Random Code**: A key step in the multiplayer lobby is to generate a unique random code that players use to connect to the same game room.
+
+Endpoint Details:
+
+    Path: /api/generate-code
+    Method: GET
+    Response: {code: "xakds"}
+    Error Response:
+      Status Code: 500
+      Content: Internal Server Error
 
 ## Websockets for Real-time Communication
 
