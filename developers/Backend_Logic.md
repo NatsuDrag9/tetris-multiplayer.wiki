@@ -35,4 +35,4 @@ The function utilizes helper functions such as `updatePlayerRecord`, `getClientI
 
 ### Error Handling
 
-Errors during database operations or message sending are caught, logged, and appropriate [error messages](Frontend_Logic.md#error-messages) are returned to the clients.
+Errors during database operations or message sending are caught, logged, and appropriate error messages (refer to _Message Types_ [here](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Frontend_Logic)) are returned to the clients.
