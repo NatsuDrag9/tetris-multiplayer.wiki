@@ -3,7 +3,8 @@
 
    - [Frontend UI](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Frontend_UI)
    - [Frontend Logic](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Frontend_Logic)
-   - [Backend](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Backend)
+   - [Backend Architecture and Overview](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Backend)
+   - [Backend Logic](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Backend_Logic)
 
 3. [Players](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Players)
 4. [Recruiters](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Recruiters)
