@@ -30,6 +30,14 @@ The frontend of Tetris Multiplayer is based on 1980-90s design theme. The UI flo
 
 **Multi Player**: This option is for those who want to engage in a game with friends or random opponents. Selecting this takes you to a lobby (an intermediate screen) displaying instructions for subsequent steps. Here, the player is allowed to select a tetromino for each turn.
 
+## Multiplayer Client Id
+
+This screen generates a unique ticket for a client. The purpose of ClientId is twofold:
+
+- To store the generated clientid temporarily until it expires. When it expires, it notifies the game server and subsequent actions are taken – game ends for both players.
+- To store the game room code that pairs two players. The game room code is used to send notifications to player one and two of that game room
+- **Future work** - To add a layer of security that prevents a client from entering a game room.
+
 ## Multiplayer Lobby
 
 - **Generate Code**: In multiplayer mode, **Player One** can generate a unique game code that they can share with **Player Two**. This code is used by both players to create and join a game room.

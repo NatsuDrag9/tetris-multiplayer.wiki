@@ -154,6 +154,7 @@ As mentioned earlier in [WebSocket Context](#websocket-context), messages are ca
 - **WAITING_PLAYER**: Indicates that the game is waiting for another player to join or perform an action.
 
 ### Error Messages (ERROR_MESSAGE):
+<a name="error-messages"></a>
 
 - **CLIENT_TIMEOUT_ERROR**: Indicates a timeout error on the client side.
 - **COMMUNICATION_ERROR**: Communicates errors related to communication between client and server.
