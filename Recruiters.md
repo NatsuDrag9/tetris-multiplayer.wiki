@@ -106,6 +106,8 @@ Websockets are employed to enable real-time bidirectional communication between 
 - **Challenge**: Scalability and maintainability of the backend design.
   **Solution**: Transitioned from local arrays to MongoDB for storing game session details and client IDs, improving scalability, maintainability, and security while adhering to the KISS principle.
 
+For more details, visit [Challenges](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Challenges)
+
 ---
 
 # Screenshots
