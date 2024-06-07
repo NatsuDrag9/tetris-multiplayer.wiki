@@ -8,3 +8,4 @@
 
 3. [Players](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Players)
 4. [Recruiters](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Recruiters)
+5. [Challenges Faced](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Challenges)
