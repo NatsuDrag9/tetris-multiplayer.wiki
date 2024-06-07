@@ -2,6 +2,10 @@
 
 Users can play the classic game of Tetris either solo or against friends in real-time multiplayer mode.
 
+For the development of Tetris Multiplayer, I chose React and Express due to my proficiency with these technologies and their suitability for the project requirements. Express makes it easy to set up routes for game actions and supports WebSocket integration seamlessly, which is crucial for real-time communication between the client and server.
+
+By choosing these technologies, I aimed to build a maintainable, and scalable application that showcases my technical skills effectively to potential employers and peers.
+
 **Frontend:**
 
 - React + TS + vite app
@@ -18,10 +22,6 @@ Users can play the classic game of Tetris either solo or against friends in real
 - Isolated database and application server
 - Application server performs ID verification for each client
 - REST APIs to generate game room code and player ticket
-
-For the development of Tetris Multiplayer, I chose React and Express due to my proficiency with these technologies and their suitability for the project requirements. Express makes it easy to set up routes for game actions and supports WebSocket integration seamlessly, which is crucial for real-time communication between the client and server.
-
-By choosing these technologies, I aimed to build a maintainable, and scalable application that showcases my technical skills effectively to potential employers and peers.
 
 ---
 
