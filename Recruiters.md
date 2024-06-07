@@ -6,8 +6,6 @@ For the development of Tetris Multiplayer, I chose React and Express due to my p
 
 By choosing these technologies, I aimed to build a maintainable, and scalable application that showcases my technical skills effectively to potential employers and peers.
 
-For images, see [Screenshots](#screenshots)
-
 **Frontend:**
 
 - React + TS + vite app
@@ -24,6 +22,8 @@ For images, see [Screenshots](#screenshots)
 - Isolated database and application server
 - Application server performs ID verification for each client
 - REST APIs to generate game room code and player ticket
+
+For images, see [Screenshots](#screenshots)
 
 ---
 
