@@ -6,6 +6,8 @@ For the development of Tetris Multiplayer, I chose React and Express due to my p
 
 By choosing these technologies, I aimed to build a maintainable, and scalable application that showcases my technical skills effectively to potential employers and peers.
 
+For images, see [Screenshots](#screenshots)
+
 **Frontend:**
 
 - React + TS + vite app
@@ -111,6 +113,8 @@ For more details, visit [Challenges](https://github.com/NatsuDrag9/tetris-multip
 ---
 
 # Screenshots
+
+<a name="screenshots"></a>
 
 ## Home
 
