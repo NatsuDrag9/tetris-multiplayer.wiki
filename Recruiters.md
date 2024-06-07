@@ -1,19 +1,33 @@
-# Project Overview
+# TLDR
 
-Tetris Multiplayer is a dynamic web-based game inspired by the classic Tetris puzzle game. This project was initiated with the dual intent of exploring game development fundamentals and creating a substantive, portfolio-worthy project that demonstrates my software development skills in a real-world application. While I drew inspiration from **Thomas Weibenfalk's** [How to build Tetris in React tutorial](https://www.youtube.com/watch?v=ZGOaCxX8HIU) ([repo link](https://github.com/weibenfalk/react-tetris-starter-files)), I expanded upon it by adding a multiplayer feature, enhancing the traditional single-player experience by enabling real-time competition against other players.
+Users can play the classic game of Tetris either solo or against friends in real-time multiplayer mode.
 
-<!-- Tentative -->
-<!-- The scope of the project includes:
+**Frontend:**
 
-- Designing and implementing a responsive user interface that adapts to various devices.
+- React + TS + vite app
+- React Router was used for navigation
+- 1980s style UI design
+- Caching client / player ID (ticket) in local storage
+- Reusable components and modular design
+- Context API for game logic
 
-- Developing a robust backend to handle asynchronous game states and player sessions.
+**Backend:**
 
-- Ensuring a scalable architecture that supports multiple simultaneous game sessions. -->
+- Express + Node TS
+- Websockets using ws library for real-time communication in multiplayer mode
+- Isolated database and application server
+- Application server performs ID verification for each client
+- REST APIs to generate game room code and player ticket
 
 For the development of Tetris Multiplayer, I chose React and Express due to my proficiency with these technologies and their suitability for the project requirements. Express makes it easy to set up routes for game actions and supports WebSocket integration seamlessly, which is crucial for real-time communication between the client and server.
 
 By choosing these technologies, I aimed to build a maintainable, and scalable application that showcases my technical skills effectively to potential employers and peers.
+
+---
+
+# Project Overview
+
+Tetris Multiplayer is a dynamic web-based game inspired by the classic Tetris puzzle game. This project was initiated with the dual intent of exploring game development fundamentals and creating a substantive, portfolio-worthy project that demonstrates my software development skills in a real-world application. While I drew inspiration from **Thomas Weibenfalk's** [How to build Tetris in React tutorial](https://www.youtube.com/watch?v=ZGOaCxX8HIU) ([repo link](https://github.com/weibenfalk/react-tetris-starter-files)), I expanded upon it by adding a multiplayer feature, enhancing the traditional single-player experience by enabling real-time competition against other players.
 
 ## Game Flow Diagram
 
@@ -70,35 +84,6 @@ The backend consists of two servers - one for the application and, the other for
 
 <img src="./assets/Backend_Architecture.jpg" alt="backend-architecture">
 
-## REST Endpoint server by the Application Server
-
-**API Route**: Includes endpoints at /api which is used for functionalities such as generating a random game code for multiplayer sessions.
-
-**Generate Client ID** - Generates a new clientID in MultiplayerClientId page that is used to identify the player joining a game room.
-
-Endpoint Details:
-
-    PATH: /api/generate-client-id
-    Method: GET
-    Response:
-        Status Code: 200 OK
-        Content Type: application/json
-        Body:{"clientId": "ABCD123uasdn"}
-    Error Response:
-      Status Code: 500 Internal Server Error
-      Content: Error message indicating failure to generate client ID.
-
-**Generate Random Code**: A key step in the multiplayer lobby is to generate a unique random code that players use to connect to the same game room.
-
-Endpoint Details:
-
-    Path: /api/generate-code
-    Method: GET
-    Response: {code: "xakds"}
-    Error Response:
-      Status Code: 500
-      Content: Internal Server Error
-
 ## Websockets for Real-time Communication
 
 Websockets are employed to enable real-time bidirectional communication between the clients and the server. Using the ws library, Websockets facilitate the transmission of game state data, player moves, and scores in real-time, ensuring a synchronous multiplayer gameplay experience. Read more about the websocket server-side logic [here](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Backend_Logic) and client-side logic [here](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Frontend_Logic).
@@ -107,109 +92,19 @@ Websockets are employed to enable real-time bidirectional communication between 
 
 ---
 
-# Technical Challenges Faced
+# Challenges Faced
 
-## Websocket Communication
+- **Challenge**: WebSocket connection didn't persist between routes.
+  **Solution**: Implemented a context with WebSocketProvider for connection persistence, enhancing modularity and ensuring a single established connection throughout the application's lifetime.
 
-**Challenge**: The websocket connection didn't persist when navigating between routes - from "/multiplayer-lobby" to "/multiplayer" after entering the code.
+- **Challenge**: Player Two's disconnection and handling abrupt disconnections.
+  **Solution**: Implemented a websocket error handler to categorize and manage errors. Also added a timeout mechanism to handle disconnections gracefully, ensuring a smooth user experience.
 
-**Solution**: To solve this, I created a context and provided it using WebSocketProvider. This context encapsualtes the state machine handling the websocket connection and ensures that the connection established once persists throughout the application’s lifetime. Furthermore, this was also a better design choice as it ensured modularity.
+- **Challenge**: Stopping tetromino drawing until player selection or timer expiry.
+  **Solution**: Utilized useEffect hook to manage game state transitions, pausing tetromino drawing until a selection is made or the turn timer expires, ensuring smooth gameplay flow.
 
-**Challenge**: When Player Two entered code, this client suddenly was disconnecting from the websocket server and didn't receive the broadcasted code.
-Additionally, handle the case when either of the clients are disconnected from the websocket server abruptly.
-
-**Solution**: The issue about not receiving broadcast code occurred as I hadn't created the websocket state machine. It was immediately resolved by ensuring that the connection sequence was handled by the state machine.
-
-The second part of Player Two disconnecting and the case of handling generic abrupt disconnections were resolved by implementing a utility function to handle websocket error messages (I categorized websocket communication into three messages - `gameMessages`, `commMessages` and `errorMessages`) and timeout mechanism.
-
-[ws-error-handler.ts](https://github.com/NatsuDrag9/tetris-multiplayer/blob/main/frontend/src/utils/ws-error-message-handler.ts):
-
-    import { ErrorMessage } from '@constants/game';
-    import { WebSocketMessage } from '@customTypes/gameTypes';
-    import toast from 'react-hot-toast';
-
-    function wsErrorMessageHandler(
-    errorMessages: WebSocketMessage[],
-    nextFunction: () => void
-    ) {
-    errorMessages.forEach((errorMessage) => {
-        switch (errorMessage.messageName) {
-        case ErrorMessage.CLIENT_TIMEOUT_ERROR:
-        case ErrorMessage.COMM_ERROR:
-            toast.error(`${errorMessage.messageBody} Returning to home`);
-            nextFunction();
-            break;
-        default:
-            break;
-        }
-    });
-    }
-
-    export default wsErrorMessageHandler;
-
-Timeout mechanism inside useEffect in [MultiplayerLobby.tsx](https://github.com/NatsuDrag9/tetris-multiplayer/blob/main/frontend/src/pages/MultiplayerLobby/MultiplayerLobby.tsx):
-
-    useEffect(() => {
-        if (!isConnectedToServer) {
-        wsErrorMessageHandler(errorMessages, returnToHome);
-        }
-
-        /* Remaining code removed from this snippet */
-
-        return () => {
-        clearTimeout(homeTimerId);
-        };
-    }, [commMessages, errorMessages, navigate, isConnectedToServer]);
-
-    const returnToHome = () => {
-        homeTimerId = setTimeout(() => {
-        navigate('/home');
-        window.location.reload();
-        }, RETURN_HOME_TIMER);
-        setLoading(false);
-    };
-
-## Multiplayer Gameplay
-
-**Challenge**: As each player has the option to select a tetromino for each turn, the challenge was to stop drawing a tetromino in the game area until a player has selected the tetromino or the turn timer has expired for the current turn.
-
-**Solution**: This issue was resolved by using a `useEffect` hook with _appropriate dependencies_ to change the state of the multiplayer game state machine inside [SelectTetromino](https://github.com/NatsuDrag9/tetris-multiplayer/blob/main/frontend/src/components/SelectTetromino/SelectTetromino.tsx) component.
-
-    useEffect(() => {
-        if (turn.currentState === TurnState.SELECT_TETROMINO) {
-        timerId = setInterval(() => {
-            setTimer((prevTime) => {
-            if (prevTime <= 0) {
-                clearInterval(timerId);
-                setTimerEnded(true);
-                handleTurnStateChange(TurnState.PLAY_TURN);
-                return 0;
-            } else {
-                return prevTime - 1;
-            }
-            });
-        }, 1000);
-
-        if (tetrominoSelected && !timerEnded) {
-            setTetrmonioSelected(false);
-            updatePenaltyIncurred(false);
-            setTetrmonioSelected(false);
-        } else if (!tetrominoSelected && timerEnded) {
-            setUserSelectedTetromino(getRandomTetromino().shape);
-            updatePenaltyIncurred(true);
-            setTetrmonioSelected(false);
-        }
-
-        return () => {
-            clearInterval(timerId);
-            setTimer(10);
-        };
-        }
-    }, [tetrominoSelected, turn.currentState]);
-
-`tetrominoSelected` is a boolean state variable in SelectTeromino component that tracks whether the user selected a tetromino before the timer expired.
-
-`turn.currentState` is a state variable used in the multiplayer game state machine inside [MultipayerGameContext](https://github.com/NatsuDrag9/tetris-multiplayer/blob/main/frontend/src/contexts/MultiplayerGameContext.tsx).
+- **Challenge**: Scalability and maintainability of the backend design.
+  **Solution**: Transitioned from local arrays to MongoDB for storing game session details and client IDs, improving scalability, maintainability, and security while adhering to the KISS principle.
 
 ---
 
