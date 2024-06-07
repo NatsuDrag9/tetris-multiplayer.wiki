@@ -7,3 +7,5 @@ Welcome to the developers wiki page. This is a comprehensive guide to how the ga
 2. [Frontend Logic](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Frontend_Logic) describes the state machines controlling the game logic and websocket communication.
 
 3. [Backend Logic](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Backend) describes the apis, how the game rooms are created, the function handling websocket communication and
+
+4. [Challenges Faced](https://github.com/NatsuDrag9/tetris-multiplayer/wiki/Challenges)
